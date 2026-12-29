@@ -1,23 +1,34 @@
-# Reality Scanner — prototype iPhone-first
+# Reality Scanner — iPhone-first
 
-Application web progressive (PWA) responsive, conçue d'abord pour iPhone.
+Application web progressive (PWA) en français, publiée sur GitHub Pages.
 
-## Fonctionnalités présentes
-- Interface française responsive.
-- Capture photo avec caméra iPhone ou sélection dans la galerie.
-- Aperçu et validation du type et de la taille (12 Mo maximum).
-- Champ de contexte et écran de résultat en mode démo.
-- Cache hors-ligne de base.
-- **Aucun moteur IA n'est encore connecté** : le prototype ne prétend pas diagnostiquer une image.
+## Frontend
+- Capture photo iPhone ou sélection galerie.
+- Aperçu, validation du type et taille (12 Mo max).
+- Champ de contexte et écran de résultat.
+- La clé API n'est jamais placée dans le navigateur.
 
-## Publication gratuite avec GitHub Pages
-1. Ouvrir Settings → Pages dans ce dépôt.
-2. Choisir Deploy from a branch.
-3. Sélectionner la branche main et le dossier / (root).
-4. Enregistrer, puis attendre la publication.
-5. Ouvrir l'URL HTTPS sur iPhone et choisir Partager → Sur l'écran d'accueil.
+## Moteur IA — passerelle Cloudflare Worker + Gemini
+Une passerelle serveur est fournie dans `worker/src/index.js`. Elle conserve la clé Google hors du code public.
 
-## Architecture et sécurité — prochaine phase
-Le moteur de vision devra être appelé depuis un endpoint serveur, jamais directement avec une clé secrète dans le navigateur. Ajouter validation des réponses structurées, limitation de débit, contrôle des coûts, règles de confidentialité/rétention, gestion de l'incertitude et garde-fous pour l'électricité, le gaz, la structure des bâtiments et les situations médicales.
+### Déploiement
+1. Créer un compte Cloudflare gratuit et ouvrir Workers & Pages.
+2. Créer un Worker nommé `reality-scanner-ai`.
+3. Coller le contenu de `worker/src/index.js` dans l'éditeur et déployer.
+4. Dans Settings → Variables and Secrets, ajouter `GEMINI_API_KEY` comme **Secret**.
+5. Tester l'URL HTTPS du Worker en GET : elle doit renvoyer `{"status":"ok"}`.
+6. Copier l'URL du Worker dans la constante `AI_ENDPOINT` au début de `app.js`, puis enregistrer le fichier sur GitHub.
+7. Actualiser le site. Si l'ancienne version reste en cache, fermer/réouvrir le site ou vider les données du site.
 
-Les offres gratuites des fournisseurs peuvent changer et ne garantissent pas un usage illimité. GitHub Pages héberge gratuitement le prototype statique ; l'analyse IA peut nécessiter un service distinct.
+### Clé Gemini et coût
+Créer une clé sur https://aistudio.google.com/apikey. Gemini API propose un niveau gratuit sur certains modèles/projets, avec quotas et éligibilité variables. Vérifier le niveau affiché dans AI Studio avant utilisation. Ne pas activer la facturation si l'objectif reste strictement 0 €.
+
+### Limites et sécurité
+- Cloudflare Workers Free annonce 100 000 requêtes/jour, avec limites techniques ; cela ne rend pas le fournisseur IA illimité.
+- L'accès gratuit Gemini peut ne pas être disponible pour tous les comptes/projets et les quotas peuvent changer.
+- Le Worker limite l'origine CORS au site GitHub Pages, mais CORS n'est pas une authentification : un endpoint public peut être appelé hors navigateur. Avant diffusion publique, ajouter une protection anti-abus et des limites de débit.
+- Une fois configuré, les photos sont envoyées à Google pour analyse. Informer les utilisateurs et définir une politique de confidentialité/rétention avant ouverture au public.
+- Les réponses IA sont indicatives, jamais un substitut à un professionnel pour les risques électriques, gaz, structure, santé ou sécurité.
+
+## Publication GitHub Pages
+Settings → Pages → Deploy from a branch → main → /(root).
