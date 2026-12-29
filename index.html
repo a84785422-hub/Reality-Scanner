@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Reality Scanner — comprendre, diagnostiquer et trouver des solutions à partir d'une photo.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Reality Scanner</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Reality Scanner accueil"><span class="brand-mark">◈</span><span>REALITY<span class="muted"> SCANNER</span></span></a>
+      <span class="status"><i></i> BETA</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">VOIR. COMPRENDRE. AGIR.</div>
+      <h1>Le monde réel,<br><em>à portée d'analyse.</em></h1>
+      <p>Photographie une situation. Obtiens une explication claire et des pistes concrètes pour avancer.</p>
+    </section>
+    <section class="scanner card">
+      <div class="section-head"><div><span class="step">01</span><h2>Scanner une situation</h2></div><span class="live-dot">PRÊT</span></div>
+      <label class="upload" for="photoInput" id="dropZone">
+        <div class="upload-icon">＋</div><strong>Ajouter une photo</strong>
+        <span>Prendre une photo ou choisir dans la galerie</span><small>JPG, PNG ou WEBP · 12 Mo max.</small>
+      </label>
+      <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+      <div id="previewWrap" class="preview-wrap" hidden><img id="preview" alt="Photo sélectionnée"><button id="removePhoto" class="remove" type="button" aria-label="Retirer la photo">×</button></div>
+      <label class="field-label" for="context">Que veux-tu comprendre ? <span>Facultatif</span></label>
+      <textarea id="context" rows="3" maxlength="500" placeholder="Ex. : Le robinet fuit sous l'évier depuis hier…"></textarea>
+      <button id="analyzeBtn" class="primary" type="button" disabled><span>Analyser la situation</span><b>→</b></button>
+      <p class="privacy">🔒 Prototype : ta photo reste dans ton navigateur. Aucune analyse distante n'est effectuée.</p>
+    </section>
+    <section class="result card" id="result" hidden aria-live="polite">
+      <div class="section-head"><div><span class="step">02</span><h2>Première analyse</h2></div><span class="demo-tag">MODE DÉMO</span></div><div id="resultBody"></div>
+    </section>
+    <section class="capabilities">
+      <div class="eyebrow">UN ASSISTANT POUR LE MONDE RÉEL</div>
+      <div class="cap-grid">
+        <article><span>⌕</span><b>Identifier</b><p>Objets, équipements et éléments du quotidien.</p></article>
+        <article><span>◎</span><b>Comprendre</b><p>Décrire une situation et ses causes possibles.</p></article>
+        <article><span>↗</span><b>Agir</b><p>Comparer les pistes, le matériel et les étapes.</p></article>
+      </div>
+    </section>
+    <footer>REALITY SCANNER <span>·</span> CONSTRUIT POUR LE QUOTIDIEN</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
