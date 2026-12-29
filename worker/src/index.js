@@ -64,7 +64,7 @@ Si tu ne peux pas identifier, dis-le.`;
             contents: [{
               parts: [
                 { text: prompt },
-                { inline_data: { mime_type: mimeType, data: imageBase64 } }
+                { inlineData: { mimeType, data: imageBase64 } }
               ]
             }],
             generationConfig: { temperature: 0.25, maxOutputTokens: 1400 }
