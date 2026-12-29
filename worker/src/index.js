@@ -4,7 +4,7 @@ export default { async fetch(request, env) {
   const headers={...corsHeaders,"Content-Type":"application/json; charset=utf-8"};
   if(origin && origin!=="https://a84785422-hub.github.io") return Response.json({error:"Origine non autorisée."},{status:403,headers});
   if(request.method==="OPTIONS") return new Response(null,{status:204,headers});
-  if(request.method==="GET") return Response.json({status:"ok",service:"Reality Scanner AI gateway"},{headers});
+  if(request.method==="GET") return Response.json({status:"ok",service:"Reality Scanner AI gateway",geminiKeyConfigured:Boolean(env.GEMINI_API_KEY)},{headers});
   if(request.method!=="POST") return Response.json({error:"Méthode non autorisée."},{status:405,headers});
   if(!env.GEMINI_API_KEY) return Response.json({error:"Clé IA serveur non configurée."},{status:503,headers});
   try {
