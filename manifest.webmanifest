@@ -1,9 +1,18 @@
 {
-  "name": "Reality Scanner",
-  "short_name": "Reality",
+  "id": "./",
+  "name": "Reality Scanner — Analyse visuelle",
+  "short_name": "Reality Scanner",
+  "description": "Identifie les objets et comprends les situations à partir d'une photo.",
+  "lang": "fr-FR",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#090d18",
   "theme_color": "#090d18",
-  "icons": []
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
