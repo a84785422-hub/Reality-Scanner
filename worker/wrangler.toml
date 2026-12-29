@@ -1,0 +1,4 @@
+name = "reality-scanner-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+workers_dev = true
