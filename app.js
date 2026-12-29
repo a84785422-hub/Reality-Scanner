@@ -1,5 +1,5 @@
 const input=document.querySelector('#photoInput'), preview=document.querySelector('#preview'), wrap=document.querySelector('#previewWrap'), analyze=document.querySelector('#analyzeBtn'), remove=document.querySelector('#removePhoto'), result=document.querySelector('#result'), resultBody=document.querySelector('#resultBody');
-const AI_ENDPOINT=''; // À renseigner après le déploiement du Worker Cloudflare.
+const AI_ENDPOINT='https://reality-scanner.a84785422.workers.dev';
 let selectedFile=null;
 input.addEventListener('change',()=>{const f=input.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Choisis un fichier image.');if(f.size>12*1024*1024)return alert('Image trop volumineuse (12 Mo maximum).');selectedFile=f;preview.src=URL.createObjectURL(f);wrap.hidden=false;analyze.disabled=false;result.hidden=true;});
 remove.addEventListener('click',()=>{selectedFile=null;input.value='';preview.removeAttribute('src');wrap.hidden=true;analyze.disabled=true;result.hidden=true;});
