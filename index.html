@@ -30,7 +30,7 @@
       <div class="section-head"><div><span class="step">01</span><h2>Scanner une situation</h2></div><span class="live-dot">PRÊT</span></div>
       <label class="upload" for="photoInput" id="dropZone">
         <div class="upload-icon">＋</div><strong>Ajouter une photo</strong>
-        <span>Prendre une photo ou choisir dans la galerie</span><small>JPG, PNG ou WEBP · 12 Mo max.</small>
+        <span>Prendre une photo ou choisir dans la galerie</span><small>JPG, PNG, HEIC ou WEBP · 20 Mo max. avant optimisation</small>
       </label>
       <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
       <div id="previewWrap" class="preview-wrap" hidden><img id="preview" alt="Photo sélectionnée"><button id="removePhoto" class="remove" type="button" aria-label="Retirer la photo">×</button></div>
@@ -40,7 +40,7 @@
       <p class="privacy">🔒 Analyse via un service IA. La photo est transmise au fournisseur IA pour traitement.</p>
     </section>
     <section class="result card" id="result" hidden aria-live="polite">
-      <div class="section-head"><div><span class="step">02</span><h2>Première analyse</h2></div><span class="demo-tag">ANALYSE IA</span></div><div id="resultBody"></div>
+      <div class="section-head"><div><span class="step">02</span><h2>Analyse détaillée</h2></div><span class="demo-tag">ANALYSE IA</span></div><div id="resultBody"></div>
     </section>
     <section class="history card" id="historySection">
       <div class="section-head"><div><span class="step">03</span><h2>Historique récent</h2></div><button id="clearHistory" class="text-button" type="button">Effacer</button></div>
