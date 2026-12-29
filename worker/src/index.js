@@ -36,10 +36,21 @@ export default {
     }
 
     try {
-      const body = await request.json();
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      if (declaredLength > 5_200_000) {
+        return Response.json({ error: "Requête trop volumineuse. La photo doit être compressée avant l'envoi." }, { status: 413, headers });
+      }
+      const rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).byteLength > 5_200_000) {
+        return Response.json({ error: "Requête trop volumineuse. La photo doit être compressée avant l'envoi." }, { status: 413, headers });
+      }
+      let body;
+      try { body = JSON.parse(rawBody); }
+      catch { return Response.json({ error: "Corps JSON invalide." }, { status: 400, headers }); }
+
       const { mimeType, imageBase64, context = "" } = body || {};
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
-      if (!allowedTypes.includes(mimeType) || typeof imageBase64 !== "string" || imageBase64.length > 18000000) {
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(mimeType) || typeof imageBase64 !== "string" || imageBase64.length > 4_200_000) {
         return Response.json({ error: "Image invalide, format non pris en charge ou fichier trop volumineux." }, { status: 400, headers });
       }
 
@@ -60,27 +71,32 @@ Utilise exactement cette structure, avec des titres courts en Markdown :
 Dans chaque section, écris des puces courtes. Si une section ne s'applique pas, écris "Non pertinent" ou "Impossible à estimer sur cette photo". Ne donne une fourchette de prix que si l'objet est suffisamment identifié et que tu peux l'estimer raisonnablement ; précise qu'il s'agit d'un ordre de grandeur, pas d'un prix vérifié.
 Ne donne aucun diagnostic médical, électrique, gazier ou structurel définitif. Ne conseille aucune manipulation risquée. En cas de danger possible, recommande de sécuriser la zone et de faire appel à un professionnel. Ne prétends jamais qu'une action a été effectuée.`;
 
-      const upstream = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY
-          },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType, data: imageBase64 } }
-              ]
-            }],
-            generationConfig: { temperature: 0.25, maxOutputTokens: 1800 }
-          })
-        }
-      );
+      const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
+      const apiOptions = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": env.GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType, data: imageBase64 } }
+            ]
+          }],
+          generationConfig: { temperature: 0.25, maxOutputTokens: 1800 }
+        })
+      };
 
-      const data = await upstream.json().catch(() => ({}));
+      // Retry transient upstream errors only; never retry quota or auth failures.
+      let upstream, data = {};
+      for (let attempt = 0; attempt < 3; attempt++) {
+        upstream = await fetch(apiUrl, apiOptions);
+        data = await upstream.json().catch(() => ({}));
+        if (![502, 503, 504].includes(upstream.status) || attempt === 2) break;
+        await new Promise(resolve => setTimeout(resolve, 500 * (2 ** attempt)));
+      }
       if (!upstream.ok) {
         const providerMessage = String(data?.error?.message || "").slice(0, 240);
         const message = upstream.status === 429
